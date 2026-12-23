@@ -1,0 +1,546 @@
+table _Measures
+	lineageTag: 364d2b66-0c8b-401f-b22f-4004c813ff1f
+
+	measure 'Data Date' = MAX ( FactProgress[WeekEnding] )
+		formatString: yyyy-mm-dd
+		displayFolder: 00 Project
+		lineageTag: 32833106-536e-45df-80b2-d002cc92d33d
+
+	measure 'Contract Completion Date' = DATE ( 2027, 12, 5 )
+		formatString: yyyy-mm-dd
+		displayFolder: 00 Project
+		lineageTag: f08db22f-d293-456a-b170-fab23d90fbac
+
+	measure 'Weeks Remaining' =
+			VAR d = [Data Date]
+			RETURN
+			    MAX ( 1, DATEDIFF ( d, [Contract Completion Date], WEEK ) )
+		formatString: #,0
+		displayFolder: 00 Project
+		lineageTag: f3faa8e8-79ea-4723-8ad5-cfbc1d74bd1c
+
+	measure 'Elapsed Weeks' = DATEDIFF ( DATE ( 2025, 1, 6 ), [Data Date], WEEK )
+		formatString: #,0
+		displayFolder: 00 Project
+		lineageTag: 3ce1268c-9c80-42e3-bfec-3fee8ed2305d
+
+	measure 'Earned Manhours' =
+			VAR wk = MAX ( FactProgress[WeekEndingKey] )
+			RETURN
+			    SUMX (
+			        FILTER ( FactProgress, FactProgress[WeekEndingKey] = wk ),
+			        FactProgress[QtyCompleteCum] * RELATED ( DimCommodity[BudgetMhrsPerUnit] )
+			    )
+		formatString: #,0
+		displayFolder: 01 Earned Value
+		lineageTag: a93f32a9-a172-4102-8e4e-dc90253d9e30
+
+	measure 'Planned Manhours' =
+			VAR wk = MAX ( FactProgress[WeekEndingKey] )
+			RETURN
+			    SUMX (
+			        FILTER ( FactProgress, FactProgress[WeekEndingKey] = wk ),
+			        FactProgress[QtyPlannedCum] * RELATED ( DimCommodity[BudgetMhrsPerUnit] )
+			    )
+		formatString: #,0
+		displayFolder: 01 Earned Value
+		lineageTag: 47aa2dba-d9e2-4c8d-809f-001680289e32
+
+	measure 'Budget Manhours' =
+			VAR wk = MAX ( FactProgress[WeekEndingKey] )
+			RETURN
+			    SUMX (
+			        FILTER ( FactProgress, FactProgress[WeekEndingKey] = wk ),
+			        FactProgress[BudgetQty] * RELATED ( DimCommodity[BudgetMhrsPerUnit] )
+			    )
+		formatString: #,0
+		displayFolder: 01 Earned Value
+		lineageTag: 7f453a0e-f509-4b4f-95de-6e91074206e2
+
+	measure 'Percent Complete' = DIVIDE ( [Earned Manhours], [Budget Manhours] )
+		formatString: 0.0%
+		displayFolder: 01 Earned Value
+		lineageTag: 30f47f35-d038-4cfb-8add-40e92c34bf1c
+
+	measure 'Percent Planned' = DIVIDE ( [Planned Manhours], [Budget Manhours] )
+		formatString: 0.0%
+		displayFolder: 01 Earned Value
+		lineageTag: 63783933-d5f0-4510-bf6a-f8af81df6383
+
+	measure 'Schedule Variance Points' = ( [Percent Complete] - [Percent Planned] ) * 100
+		formatString: #,0.0
+		displayFolder: 01 Earned Value
+		lineageTag: 1e07ea63-524c-498f-94dc-77a72ed0d50a
+
+	measure SPI = DIVIDE ( [Earned Manhours], [Planned Manhours] )
+		formatString: 0.00
+		displayFolder: 01 Earned Value
+		lineageTag: 42a68fec-c75a-43c4-8d0d-866b16519537
+
+	measure 'Actual Manhours' = SUM ( FactManhours[DirectHours] ) + SUM ( FactManhours[IndirectHours] )
+		formatString: #,0
+		displayFolder: 01 Earned Value
+		lineageTag: 39c0d032-3479-4347-b83b-ea5c88b224f0
+
+	measure 'Actual Manhours To Date' =
+			VAR d = [Data Date]
+			RETURN
+			    CALCULATE (
+			        [Actual Manhours],
+			        REMOVEFILTERS ( DimDate ),
+			        DimDate[FullDate] <= d
+			    )
+		formatString: #,0
+		displayFolder: 01 Earned Value
+		lineageTag: d86bb32f-14b9-4257-9266-ef64311275fc
+
+	measure CPI = DIVIDE ( [Earned Manhours], [Actual Manhours To Date] )
+		formatString: 0.00
+		displayFolder: 01 Earned Value
+		lineageTag: e6b1e07c-8f62-4cd6-b27d-b193333bd939
+
+	measure 'Productivity Factor' = DIVIDE ( [Actual Manhours To Date], [Earned Manhours] )
+		formatString: 0.00
+		displayFolder: 01 Earned Value
+		lineageTag: 89eb3061-b44a-424c-9866-f05870093d3e
+
+	measure 'EAC Manhours' = DIVIDE ( [Budget Manhours], [CPI] )
+		formatString: #,0
+		displayFolder: 01 Earned Value
+		lineageTag: cd28d864-d6e8-4c6a-998f-69a0138851b0
+
+	measure 'Earned Manhours Prior Week' = CALCULATE ( [Earned Manhours], DATEADD ( DimDate[FullDate], -7, DAY ) )
+		formatString: #,0
+		displayFolder: 01 Earned Value
+		lineageTag: 36480de2-bd5c-4366-b517-da60fb69e070
+
+	measure 'Earned Manhours This Week' = [Earned Manhours] - [Earned Manhours Prior Week]
+		formatString: #,0
+		displayFolder: 01 Earned Value
+		lineageTag: 1677cffc-d988-47c6-9431-3a3bbe3e00fc
+
+	measure 'Qty Complete' =
+			VAR wk = MAX ( FactProgress[WeekEndingKey] )
+			RETURN
+			    CALCULATE ( SUM ( FactProgress[QtyCompleteCum] ), FactProgress[WeekEndingKey] = wk )
+		formatString: #,0.0
+		displayFolder: 02 Production
+		lineageTag: d3cdfaf7-7613-48c0-93af-0473184cf29a
+
+	measure 'Qty Planned' =
+			VAR wk = MAX ( FactProgress[WeekEndingKey] )
+			RETURN
+			    CALCULATE ( SUM ( FactProgress[QtyPlannedCum] ), FactProgress[WeekEndingKey] = wk )
+		formatString: #,0.0
+		displayFolder: 02 Production
+		lineageTag: c8c0817c-c814-4b98-aab7-658c144f0b6a
+
+	measure 'Qty Budget' =
+			VAR wk = MAX ( FactProgress[WeekEndingKey] )
+			RETURN
+			    CALCULATE ( SUM ( FactProgress[BudgetQty] ), FactProgress[WeekEndingKey] = wk )
+		formatString: #,0.0
+		displayFolder: 02 Production
+		lineageTag: 459ccb82-1b42-4c79-b926-a2d089b8a6a0
+
+	measure 'Qty Prior Week' = CALCULATE ( [Qty Complete], DATEADD ( DimDate[FullDate], -7, DAY ) )
+		formatString: #,0.0
+		displayFolder: 02 Production
+		lineageTag: eb7361e9-c6df-4a56-a087-9a1471dbadab
+
+	measure 'Qty This Week' = [Qty Complete] - [Qty Prior Week]
+		formatString: #,0.0
+		displayFolder: 02 Production
+		lineageTag: 59f63b7e-1f19-40d9-b9a5-a4fb8d53694c
+
+	measure 'Qty Remaining' = [Qty Budget] - [Qty Complete]
+		formatString: #,0.0
+		displayFolder: 02 Production
+		lineageTag: d4041791-0e6f-41c9-879b-e8e7efd59629
+
+	measure 'Required Qty Per Week' = DIVIDE ( [Qty Remaining], [Weeks Remaining] )
+		formatString: #,0.0
+		displayFolder: 02 Production
+		lineageTag: 67714350-f959-467c-8592-cfc6d7d5c4a9
+
+	measure 'Rate Gap This Week' = [Qty This Week] - [Required Qty Per Week]
+		formatString: #,0.0
+		displayFolder: 02 Production
+		lineageTag: 9b0814f4-f224-4518-951f-d49dc045596e
+
+	measure Headcount = SUM ( FactManhours[Headcount] )
+		formatString: #,0
+		displayFolder: 02 Production
+		lineageTag: 929a10e5-381a-4120-bf70-2a7e87ed8c02
+
+	measure 'Overtime Percent' = DIVIDE ( SUM ( FactManhours[OvertimeHours] ), SUM ( FactManhours[DirectHours] ) )
+		formatString: 0.0%
+		displayFolder: 02 Production
+		lineageTag: 236a7113-bcf7-4d50-a713-ac5978e7ec8c
+
+	measure 'Indirect Ratio' = DIVIDE ( SUM ( FactManhours[IndirectHours] ), SUM ( FactManhours[DirectHours] ) )
+		formatString: 0.0%
+		displayFolder: 02 Production
+		lineageTag: 03465de3-6263-41bb-8dc9-8766c4bd1f80
+
+	measure 'Manhours Per Unit' = DIVIDE ( [Actual Manhours To Date], [Qty Complete] )
+		formatString: #,0.00
+		displayFolder: 02 Production
+		lineageTag: 0d5f1c83-08fc-4db7-bc1d-e21ff27e7761
+
+	measure 'Milestones Total' = COUNTROWS ( FactMilestone )
+		formatString: #,0
+		displayFolder: 03 Schedule
+		lineageTag: beef28e4-0a19-4eac-a1e9-9e647eed8e76
+
+	measure 'Milestones Late' = CALCULATE ( [Milestones Total], FactMilestone[VarianceDays] > 0 )
+		formatString: #,0
+		displayFolder: 03 Schedule
+		lineageTag: 6ecc5cb6-fd42-4bf8-8299-ac8f5ba9468b
+
+	measure 'Milestones At Risk' =
+			CALCULATE (
+			    [Milestones Total],
+			    FILTER (
+			        FactMilestone,
+			        FactMilestone[VarianceDays] > 7
+			            && FactMilestone[MilestoneStatus] = "Forecast"
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Schedule
+		lineageTag: 810717e7-fc52-4fde-818b-ccad1e2e8b1b
+
+	measure 'Avg Milestone Variance Days' = AVERAGE ( FactMilestone[VarianceDays] )
+		formatString: #,0.0
+		displayFolder: 03 Schedule
+		lineageTag: 7d26e283-b032-41e1-9014-f0eee7b5d71c
+
+	measure 'Progress Points Lost' = SUM ( FactSlippageCause[ProgressPointsLost] )
+		formatString: #,0.00
+		displayFolder: 03 Schedule
+		lineageTag: d295ae69-78b5-459d-a691-1f050e532388
+
+	measure 'Manhours Lost To Slippage' = SUM ( FactSlippageCause[ManhoursLost] )
+		formatString: #,0
+		displayFolder: 03 Schedule
+		lineageTag: 25bca5d7-185e-491f-a78e-885cb123fc33
+
+	measure 'Top Slippage Cause' =
+			VAR t =
+			    ADDCOLUMNS (
+			        ALL ( DimCause[CauseName] ),
+			        "@Pts", [Progress Points Lost]
+			    )
+			VAR r = TOPN ( 1, FILTER ( t, [@Pts] > 0 ), [@Pts], DESC )
+			RETURN
+			    CONCATENATEX ( r, DimCause[CauseName] )
+		displayFolder: 03 Schedule
+		lineageTag: 04653cb9-1781-474c-87fb-1a354c592209
+
+	measure 'NCRs Raised' = COUNTROWS ( FactNCR )
+		formatString: #,0
+		displayFolder: 04 Quality
+		lineageTag: 5a5ae5a7-ea4e-4659-bc4b-1c03d7efff9e
+
+	measure 'NCRs Open' = CALCULATE ( [NCRs Raised], FactNCR[NCRStatus] = "Open" )
+		formatString: #,0
+		displayFolder: 04 Quality
+		lineageTag: 6a5cc84a-c031-423b-90b7-5feaec7530d8
+
+	measure 'NCRs Overdue' =
+			VAR d = [Data Date]
+			RETURN
+			    CALCULATE (
+			        [NCRs Raised],
+			        FILTER (
+			            FactNCR,
+			            FactNCR[NCRStatus] = "Open"
+			                && DATEDIFF ( FactNCR[RaisedDate], d, DAY ) > FactNCR[TargetCloseDays]
+			        )
+			    )
+		formatString: #,0
+		displayFolder: 04 Quality
+		lineageTag: cb4b233b-0fec-4971-802e-970a93596ea4
+
+	measure 'Avg NCR Age Days' =
+			VAR d = [Data Date]
+			RETURN
+			    AVERAGEX (
+			        FILTER ( FactNCR, FactNCR[NCRStatus] = "Open" ),
+			        DATEDIFF ( FactNCR[RaisedDate], d, DAY )
+			    )
+		formatString: #,0.0
+		displayFolder: 04 Quality
+		lineageTag: d424b42c-c2b8-4d9a-a57c-c4657b3e8e58
+
+	measure 'Avg NCR Close-out Days' =
+			AVERAGEX (
+			    FILTER ( FactNCR, NOT ISBLANK ( FactNCR[ClosedDate] ) ),
+			    DATEDIFF ( FactNCR[RaisedDate], FactNCR[ClosedDate], DAY )
+			)
+		formatString: #,0.0
+		displayFolder: 04 Quality
+		lineageTag: b374b7ec-06d7-4727-a7a5-1273c1877316
+
+	measure 'Rework Hours' = SUM ( FactNCR[ReworkHours] )
+		formatString: #,0
+		displayFolder: 04 Quality
+		lineageTag: aaa37dba-1692-46b3-bd6a-78d80219ea46
+
+	measure 'Rework Percent' = DIVIDE ( [Rework Hours], [Actual Manhours To Date] )
+		formatString: 0.0%
+		displayFolder: 04 Quality
+		lineageTag: dd32cfe4-1d0b-4d6d-b75d-22b2eca19961
+
+	measure 'Welds Tested' = SUM ( FactWeldInspection[WeldsTested] )
+		formatString: #,0
+		displayFolder: 04 Quality
+		lineageTag: 1a658833-79d4-48b4-b976-2bfc63e7fced
+
+	measure 'Welds Rejected' = SUM ( FactWeldInspection[WeldsRejected] )
+		formatString: #,0
+		displayFolder: 04 Quality
+		lineageTag: 3d47dad5-22b8-4e20-9aef-4bd5e23df806
+
+	measure 'Weld Repair Rate' = DIVIDE ( [Welds Rejected], [Welds Tested] )
+		formatString: 0.0%
+		displayFolder: 04 Quality
+		lineageTag: d66e556b-c59d-48f6-b5be-230842f37bcb
+
+	measure 'First Time Right' = 1 - [Weld Repair Rate]
+		formatString: 0.0%
+		displayFolder: 04 Quality
+		lineageTag: 262f2b99-2a0c-44af-a959-a18316016a07
+
+	measure 'Recordable Incidents' = SUM ( FactIncident[IsRecordable] )
+		formatString: #,0
+		displayFolder: 05 HSE
+		lineageTag: de04285b-f550-4768-8cee-ef49066c9789
+
+	measure 'Lost Time Injuries' = SUM ( FactIncident[IsLostTime] )
+		formatString: #,0
+		displayFolder: 05 HSE
+		lineageTag: c505bebd-8063-4136-aba0-8b3d3bbcaa3a
+
+	measure 'High Potential Incidents' = SUM ( FactIncident[IsHighPotential] )
+		formatString: #,0
+		displayFolder: 05 HSE
+		lineageTag: 9399468a-fb46-4597-b788-956e6110ee04
+
+	measure TRIR = DIVIDE ( [Recordable Incidents] * 200000, [Actual Manhours To Date] )
+		formatString: 0.00
+		displayFolder: 05 HSE
+		lineageTag: 6ad546e6-99e2-47bf-bb73-86b6b64902e5
+
+	measure LTIFR = DIVIDE ( [Lost Time Injuries] * 1000000, [Actual Manhours To Date] )
+		formatString: 0.00
+		displayFolder: 05 HSE
+		lineageTag: 9927dcc3-448e-4771-81a2-ccfd7d513542
+
+	measure 'Days Since Last LTI' =
+			VAR d = [Data Date]
+			VAR last =
+			    CALCULATE (
+			        MAX ( FactIncident[IncidentDate] ),
+			        REMOVEFILTERS ( DimDate ),
+			        FactIncident[IsLostTime] = 1
+			    )
+			RETURN
+			    IF ( ISBLANK ( last ), BLANK (), DATEDIFF ( last, d, DAY ) )
+		formatString: #,0
+		displayFolder: 05 HSE
+		lineageTag: 78b18107-1a61-4bd0-a2a7-7a78d6d66e3a
+
+	measure 'Observations Raised' = COUNTROWS ( FactObservation )
+		formatString: #,0
+		displayFolder: 05 HSE
+		lineageTag: 8a7bff5a-4b87-4c4c-aa3e-71769f2d58f7
+
+	measure 'Observations Open' = CALCULATE ( [Observations Raised], FactObservation[ObservationStatus] = "Open" )
+		formatString: #,0
+		displayFolder: 05 HSE
+		lineageTag: dfb7a1c3-7428-46dc-89a2-628c46b8c671
+
+	measure 'Observation Rate Per 1000 Mhrs' = DIVIDE ( [Observations Raised] * 1000, [Actual Manhours] )
+		formatString: #,0.0
+		displayFolder: 05 HSE
+		lineageTag: 7c8bfa02-9782-432e-84af-68ab3069de2c
+
+	measure 'Avg Observation Close-out Days' =
+			AVERAGEX (
+			    FILTER ( FactObservation, NOT ISBLANK ( FactObservation[ClosedDate] ) ),
+			    DATEDIFF ( FactObservation[RaisedDate], FactObservation[ClosedDate], DAY )
+			)
+		formatString: #,0.0
+		displayFolder: 05 HSE
+		lineageTag: bc30d6cb-04d0-4892-8920-7961121cae7a
+
+	measure 'Avg Open Observation Age' =
+			VAR d = [Data Date]
+			RETURN
+			    AVERAGEX (
+			        FILTER ( FactObservation, FactObservation[ObservationStatus] = "Open" ),
+			        DATEDIFF ( FactObservation[RaisedDate], d, DAY )
+			    )
+		formatString: #,0.0
+		displayFolder: 05 HSE
+		lineageTag: a89c72dd-1706-4ca6-8242-26e3242dfb1f
+
+	measure 'Unsafe Act Share' =
+			DIVIDE (
+			    CALCULATE ( [Observations Raised], FactObservation[ObservationType] = "Unsafe Act" ),
+			    [Observations Raised]
+			)
+		formatString: 0.0%
+		displayFolder: 05 HSE
+		lineageTag: 343b34c4-82a9-4cd6-9bfa-60e0e0d4a6aa
+
+	measure 'Submissions Due' = COUNTROWS ( FactSubmission )
+		formatString: #,0
+		displayFolder: 06 Data Governance
+		lineageTag: 6cd7983d-c76f-47aa-9545-0a26adc19706
+
+	measure 'Submissions On Time' = CALCULATE ( [Submissions Due], FactSubmission[SubmissionStatus] = "On Time" )
+		formatString: #,0
+		displayFolder: 06 Data Governance
+		lineageTag: aa04f310-f38b-4874-9bc5-cab12a544488
+
+	measure 'Submissions Late' = CALCULATE ( [Submissions Due], FactSubmission[SubmissionStatus] = "Late" )
+		formatString: #,0
+		displayFolder: 06 Data Governance
+		lineageTag: e09294c6-75d2-4e81-88a7-11e06261a75d
+
+	measure 'Submissions Not Received' = CALCULATE ( [Submissions Due], FactSubmission[SubmissionStatus] = "Not Received" )
+		formatString: #,0
+		displayFolder: 06 Data Governance
+		lineageTag: d16173f0-b1fd-421b-8853-d3bf7d028566
+
+	measure 'On Time Rate' = DIVIDE ( [Submissions On Time], [Submissions Due] )
+		formatString: 0.0%
+		displayFolder: 06 Data Governance
+		lineageTag: e095b35e-31a9-4bb9-a6f9-e248c4b4a53a
+
+	measure 'Avg Days Late' = AVERAGE ( FactSubmission[DaysLate] )
+		formatString: #,0.0
+		displayFolder: 06 Data Governance
+		lineageTag: d86f1540-6d98-4540-a663-aeedd40bbd0d
+
+	measure 'Rows Submitted' = SUM ( FactSubmission[RowsSubmitted] )
+		formatString: #,0
+		displayFolder: 06 Data Governance
+		lineageTag: e6392948-dd42-4005-8894-991d4043cf4b
+
+	measure 'Rows Accepted' = SUM ( FactSubmission[RowsAccepted] )
+		formatString: #,0
+		displayFolder: 06 Data Governance
+		lineageTag: 860bb23f-dba6-4a44-960d-4253df3b9ccf
+
+	measure 'Rows Rejected' = [Rows Submitted] - [Rows Accepted]
+		formatString: #,0
+		displayFolder: 06 Data Governance
+		lineageTag: 319ea9f9-e9f3-415f-90a4-b22052cf2b48
+
+	measure 'Validation Pass Rate' = DIVIDE ( [Rows Accepted], [Rows Submitted] )
+		formatString: 0.0%
+		displayFolder: 06 Data Governance
+		lineageTag: 5e404232-f85c-427c-87f3-2e2ec69f64a3
+
+	measure 'Field Completeness' =
+			DIVIDE (
+			    SUM ( FactSubmission[MandatoryFieldsPopulated] ),
+			    SUM ( FactSubmission[MandatoryFieldsExpected] )
+			)
+		formatString: 0.0%
+		displayFolder: 06 Data Governance
+		lineageTag: ae5ff3c3-fff2-476c-b980-1004c13e2e1a
+
+	measure 'Rejected Rows By Rule' = SUM ( FactSubmissionReject[RowsRejected] )
+		formatString: #,0
+		displayFolder: 06 Data Governance
+		lineageTag: c488e594-bfce-453f-bc2a-621c7a62f70c
+
+	measure 'Data Staleness Days' =
+			VAR d = [Data Date]
+			VAR last = MAX ( FactSubmission[ReceivedDate] )
+			RETURN
+			    IF ( ISBLANK ( last ), BLANK (), DATEDIFF ( last, d, DAY ) )
+		formatString: #,0
+		displayFolder: 06 Data Governance
+		lineageTag: 64d53a7e-8640-4f8c-a7cd-0ba1c7fbe4f7
+
+	measure 'Entities Reporting' = DISTINCTCOUNT ( FactSubmission[EntityID] )
+		formatString: #,0
+		displayFolder: 06 Data Governance
+		lineageTag: f81c2841-6681-42ee-88d4-2688811b6c22
+
+	measure 'Entities Below Threshold' =
+			VAR t =
+			    ADDCOLUMNS (
+			        VALUES ( DimEntity[EntityName] ),
+			        "@OnTime", [On Time Rate]
+			    )
+			RETURN
+			    COUNTROWS ( FILTER ( t, [@OnTime] < 0.95 ) )
+		formatString: #,0
+		displayFolder: 06 Data Governance
+		lineageTag: f86e2c6c-60e7-4e3c-8141-a7a5de5799ac
+
+	measure 'Submission Scorecard Status' =
+			VAR r = [On Time Rate]
+			VAR stale = [Data Staleness Days]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( r ), BLANK (),
+			        r < 0.70 || stale > 14, "ESCALATE",
+			        r < 0.95 || stale > 7, "COACH",
+			        "OK"
+			    )
+		displayFolder: 06 Data Governance
+		lineageTag: d7ec5d61-8fd5-4fc1-a018-d089bf1d11a0
+
+	measure 'Colour - SPI' =
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( [SPI] ), "#9A9A92",
+			    [SPI] < 0.90, "#B23A2E",
+			    [SPI] < 0.97, "#8A6D1F",
+			    "#1F7A4D"
+			)
+		displayFolder: 07 Conditional Formatting
+		lineageTag: ecc6592d-4f26-437a-a8a2-4532b4f88561
+
+	measure 'Colour - On Time Rate' =
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( [On Time Rate] ), "#9A9A92",
+			    [On Time Rate] < 0.70, "#B23A2E",
+			    [On Time Rate] < 0.95, "#8A6D1F",
+			    "#1F7A4D"
+			)
+		displayFolder: 07 Conditional Formatting
+		lineageTag: 1a65ad37-acd5-4e1a-8636-ff2614321c1c
+
+	measure 'Colour - Staleness' =
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( [Data Staleness Days] ), "#9A9A92",
+			    [Data Staleness Days] > 14, "#B23A2E",
+			    [Data Staleness Days] > 7, "#8A6D1F",
+			    "#1F7A4D"
+			)
+		displayFolder: 07 Conditional Formatting
+		lineageTag: edf3ccd3-5c0c-4a3d-a337-7b1c2521218d
+
+	column Placeholder
+		isHidden
+		formatString: 0
+		lineageTag: 9f8791a1-96bf-48d6-9301-7a99e938d813
+		summarizeBy: sum
+		sourceColumn: [Placeholder]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Placeholder", BLANK () )
+

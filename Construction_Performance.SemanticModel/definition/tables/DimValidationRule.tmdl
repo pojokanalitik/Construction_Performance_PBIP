@@ -1,0 +1,40 @@
+table DimValidationRule
+	lineageTag: 2577c1ec-fd42-4044-8ac7-93f519af685d
+
+	column RuleID
+		dataType: string
+		isHidden
+		lineageTag: 97bdd982-cdac-4046-b990-3b72f88ece64
+		summarizeBy: none
+		sourceColumn: RuleID
+
+	column RuleName
+		dataType: string
+		lineageTag: 050684bf-e286-452c-bf76-9e374ddc74c8
+		summarizeBy: none
+		sourceColumn: RuleName
+
+	column RuleCategory
+		dataType: string
+		lineageTag: feef16e9-64ef-4ebe-aff3-600735f11af2
+		summarizeBy: none
+		sourceColumn: RuleCategory
+
+	column RuleAction
+		dataType: string
+		lineageTag: 93b3a3d9-a44f-476a-9a1d-e24edab871d5
+		summarizeBy: none
+		sourceColumn: RuleAction
+
+	partition DimValidationRule-partition = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "DimValidationRule.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"RuleID", type text}, {"RuleName", type text}, {"RuleCategory", type text}, {"RuleAction", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

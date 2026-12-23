@@ -1,0 +1,50 @@
+table FactSubmissionReject
+	lineageTag: 13f5bc90-f55d-4d76-9e62-03e3ceb0c71e
+
+	column SubmissionID
+		dataType: string
+		isHidden
+		lineageTag: c4eb26e0-0654-49e4-b09e-7f98746fe5b9
+		summarizeBy: none
+		sourceColumn: SubmissionID
+
+	column PeriodWeekEndingKey
+		dataType: string
+		isHidden
+		lineageTag: c77d357f-3cc6-462d-8433-9c10d4652689
+		summarizeBy: none
+		sourceColumn: PeriodWeekEndingKey
+
+	column EntityID
+		dataType: string
+		isHidden
+		lineageTag: fbe84036-0c04-4d96-8bfe-2f8d24105a49
+		summarizeBy: none
+		sourceColumn: EntityID
+
+	column RuleID
+		dataType: string
+		isHidden
+		lineageTag: 1be8bf7c-724c-4052-9d84-9e2ba111f5fb
+		summarizeBy: none
+		sourceColumn: RuleID
+
+	column RowsRejected
+		dataType: int64
+		formatString: #,0
+		lineageTag: a3d1863b-a7b0-4693-890f-6c23a1455615
+		summarizeBy: sum
+		sourceColumn: RowsRejected
+
+	partition FactSubmissionReject-partition = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "FactSubmissionReject.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"SubmissionID", type text}, {"PeriodWeekEndingKey", type text}, {"EntityID", type text}, {"RuleID", type text}, {"RowsRejected", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

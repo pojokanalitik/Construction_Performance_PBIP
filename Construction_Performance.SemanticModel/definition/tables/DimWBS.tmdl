@@ -1,0 +1,53 @@
+table DimWBS
+	lineageTag: af5570ee-d8e9-4b15-8452-ef05f542441d
+
+	column WBSID
+		dataType: string
+		lineageTag: ee82ec3f-fee5-45b2-8d1f-e1daff666589
+		summarizeBy: none
+		sourceColumn: WBSID
+
+	column ModuleID
+		dataType: string
+		isHidden
+		lineageTag: 4105cca7-b533-42fc-954c-d2aad7185dda
+		summarizeBy: none
+		sourceColumn: ModuleID
+
+	column ModuleName
+		dataType: string
+		lineageTag: 834c687a-3acb-4266-820b-a2c250b601fc
+		summarizeBy: none
+		sourceColumn: ModuleName
+
+	column AreaName
+		dataType: string
+		lineageTag: 902a174f-11fa-4ac0-879d-d25a49fe85b0
+		summarizeBy: none
+		sourceColumn: AreaName
+
+	column WBSPath
+		dataType: string
+		lineageTag: 1b98fbe4-6680-4a11-9ba1-192ec42b7170
+		summarizeBy: none
+		sourceColumn: WBSPath
+
+	column OwnerEntityID
+		dataType: string
+		isHidden
+		lineageTag: 111b8aaa-62f2-4d1a-8a78-9cb3d8b9b45c
+		summarizeBy: none
+		sourceColumn: OwnerEntityID
+
+	partition DimWBS-partition = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "DimWBS.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"WBSID", type text}, {"ModuleID", type text}, {"ModuleName", type text}, {"AreaName", type text}, {"WBSPath", type text}, {"OwnerEntityID", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

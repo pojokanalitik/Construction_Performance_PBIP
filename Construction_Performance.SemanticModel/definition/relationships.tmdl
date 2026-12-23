@@ -1,0 +1,120 @@
+relationship rel-date-prog
+	fromColumn: FactProgress.WeekEndingKey
+	toColumn: DimDate.DateKey
+
+relationship rel-date-mhrs
+	fromColumn: FactManhours.WeekEndingKey
+	toColumn: DimDate.DateKey
+
+relationship rel-date-ncr
+	fromColumn: FactNCR.RaisedDateKey
+	toColumn: DimDate.DateKey
+
+relationship rel-date-obs
+	fromColumn: FactObservation.RaisedDateKey
+	toColumn: DimDate.DateKey
+
+relationship rel-date-inc
+	fromColumn: FactIncident.IncidentDateKey
+	toColumn: DimDate.DateKey
+
+relationship rel-date-sub
+	fromColumn: FactSubmission.PeriodWeekEndingKey
+	toColumn: DimDate.DateKey
+
+relationship rel-date-rej
+	fromColumn: FactSubmissionReject.PeriodWeekEndingKey
+	toColumn: DimDate.DateKey
+
+relationship rel-date-weld
+	fromColumn: FactWeldInspection.WeekEndingKey
+	toColumn: DimDate.DateKey
+
+relationship rel-date-slip
+	fromColumn: FactSlippageCause.WeekEndingKey
+	toColumn: DimDate.DateKey
+
+relationship rel-date-ms
+	fromColumn: FactMilestone.BaselineDateKey
+	toColumn: DimDate.DateKey
+
+relationship rel-entity-prog
+	fromColumn: FactProgress.EntityID
+	toColumn: DimEntity.EntityID
+
+relationship rel-entity-mhrs
+	fromColumn: FactManhours.EntityID
+	toColumn: DimEntity.EntityID
+
+relationship rel-entity-ncr
+	fromColumn: FactNCR.EntityID
+	toColumn: DimEntity.EntityID
+
+relationship rel-entity-obs
+	fromColumn: FactObservation.EntityID
+	toColumn: DimEntity.EntityID
+
+relationship rel-entity-inc
+	fromColumn: FactIncident.EntityID
+	toColumn: DimEntity.EntityID
+
+relationship rel-entity-sub
+	fromColumn: FactSubmission.EntityID
+	toColumn: DimEntity.EntityID
+
+relationship rel-entity-rej
+	fromColumn: FactSubmissionReject.EntityID
+	toColumn: DimEntity.EntityID
+
+relationship rel-entity-weld
+	fromColumn: FactWeldInspection.EntityID
+	toColumn: DimEntity.EntityID
+
+relationship rel-entity-slip
+	fromColumn: FactSlippageCause.EntityID
+	toColumn: DimEntity.EntityID
+
+relationship rel-entity-ms
+	fromColumn: FactMilestone.EntityID
+	toColumn: DimEntity.EntityID
+
+relationship rel-wbs-prog
+	fromColumn: FactProgress.WBSID
+	toColumn: DimWBS.WBSID
+
+relationship rel-wbs-slip
+	fromColumn: FactSlippageCause.WBSID
+	toColumn: DimWBS.WBSID
+
+relationship rel-comm-prog
+	fromColumn: FactProgress.CommodityID
+	toColumn: DimCommodity.CommodityID
+
+relationship rel-disc-comm
+	fromColumn: DimCommodity.DisciplineID
+	toColumn: DimDiscipline.DisciplineID
+
+relationship rel-disc-mhrs
+	fromColumn: FactManhours.DisciplineID
+	toColumn: DimDiscipline.DisciplineID
+
+relationship rel-disc-ncr
+	fromColumn: FactNCR.DisciplineID
+	toColumn: DimDiscipline.DisciplineID
+
+relationship rel-cause-ncr
+	fromColumn: FactNCR.CauseID
+	toColumn: DimCause.CauseID
+
+relationship rel-cause-obs
+	fromColumn: FactObservation.CauseID
+	toColumn: DimCause.CauseID
+
+relationship rel-cause-slip
+	fromColumn: FactSlippageCause.CauseID
+	toColumn: DimCause.CauseID
+
+relationship rel-rule-rej
+	fromColumn: FactSubmissionReject.RuleID
+	toColumn: DimValidationRule.RuleID
+

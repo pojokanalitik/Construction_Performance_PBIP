@@ -1,0 +1,105 @@
+table DimDate
+	lineageTag: 99809225-3def-4a38-a12b-2b8f30b17d0b
+	dataCategory: Time
+
+	column DateKey
+		dataType: string
+		isHidden
+		lineageTag: db5b5fab-8f4d-4e27-9da1-494c73cf256d
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column FullDate
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 73ab4876-7734-47c1-87fd-e805ec99108d
+		summarizeBy: none
+		sourceColumn: FullDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 309d6b79-965e-4a32-9ae4-45508201e2bd
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: string
+		lineageTag: 79cb9e86-830c-41c2-8dcc-69292f45e678
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column MonthNo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2fa91425-cb00-4853-9d2c-67eda13ffe79
+		summarizeBy: none
+		sourceColumn: MonthNo
+
+	column MonthName
+		dataType: string
+		lineageTag: 244caf9c-4dab-4481-b253-edc618187993
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: MonthNo
+
+	column YearMonth
+		dataType: string
+		lineageTag: e3eff9c0-cf44-4d3f-89e7-d15f17362f25
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column WeekNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 986e86cb-0ab8-4b67-a26b-7f62b1852f27
+		summarizeBy: none
+		sourceColumn: WeekNo
+
+	column YearWeek
+		dataType: string
+		lineageTag: 73f778aa-f6fa-4db8-a56a-bd72fb710734
+		summarizeBy: none
+		sourceColumn: YearWeek
+
+	column WeekEnding
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a66b0d38-9d95-447e-bd29-9753a7677796
+		summarizeBy: none
+		sourceColumn: WeekEnding
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DayName
+		dataType: string
+		lineageTag: d4ea65d0-03d7-4684-9f85-58a628518867
+		summarizeBy: none
+		sourceColumn: DayName
+
+	column IsWorkday
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 09208a65-0f3e-4dd3-902b-938b8743feb6
+		summarizeBy: none
+		sourceColumn: IsWorkday
+
+	partition DimDate-partition = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "DimDate.csv"),[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"DateKey", type text}, {"FullDate", type text}, {"Year", Int64.Type}, {"Quarter", type text}, {"MonthNo", Int64.Type}, {"MonthName", type text}, {"YearMonth", type text}, {"WeekNo", Int64.Type}, {"YearWeek", type text}, {"WeekEnding", type text}, {"DayName", type text}, {"IsWorkday", Int64.Type}}),
+				
+				    #"Parsed Dates" = Table.TransformColumns(#"Changed Type",{{"FullDate", each if _ = null or _ = "" then null else Date.FromText ( _, [Format="yyyy-MM-dd", Culture="en-US"] ), type nullable date}, {"WeekEnding", each if _ = null or _ = "" then null else Date.FromText ( _, [Format="yyyy-MM-dd", Culture="en-US"] ), type nullable date}})
+				in
+				    #"Parsed Dates"
+
+	annotation PBI_ResultType = Table
+

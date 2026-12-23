@@ -1,0 +1,5 @@
+expression DataFolderPath = "C:\Users\Vembry Fiska\Documents\Tutorial\Construction_Performance_PBIP\DataFiles\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 946afa80-ad56-4e1e-9ae9-234b8f9fa5ec
+
+	annotation PBI_ResultType = Text
+

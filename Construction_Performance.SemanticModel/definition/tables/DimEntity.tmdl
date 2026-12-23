@@ -1,0 +1,40 @@
+table DimEntity
+	lineageTag: 6822a6b2-4735-4f1c-a7a1-149075139237
+
+	column EntityID
+		dataType: string
+		isHidden
+		lineageTag: 5387f613-76c4-48ae-8732-1cc007b37e14
+		summarizeBy: none
+		sourceColumn: EntityID
+
+	column EntityName
+		dataType: string
+		lineageTag: 320094ea-d7a9-4ded-9749-1e2370c6a5b8
+		summarizeBy: none
+		sourceColumn: EntityName
+
+	column EntityType
+		dataType: string
+		lineageTag: 4b4d8474-a3ea-484d-bbd0-334684e55160
+		summarizeBy: none
+		sourceColumn: EntityType
+
+	column Location
+		dataType: string
+		lineageTag: 15c1d2df-a996-4aef-812d-0ea67ff12229
+		summarizeBy: none
+		sourceColumn: Location
+
+	partition DimEntity-partition = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "DimEntity.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"EntityID", type text}, {"EntityName", type text}, {"EntityType", type text}, {"Location", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

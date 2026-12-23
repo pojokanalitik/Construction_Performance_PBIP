@@ -1,0 +1,61 @@
+table FactWeldInspection
+	lineageTag: 1d96ac56-a3b0-4043-9734-bc4414881edc
+
+	column WeekEnding
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 7928c6a1-af65-49a4-95bd-c39d5a11cca5
+		summarizeBy: none
+		sourceColumn: WeekEnding
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column WeekEndingKey
+		dataType: string
+		isHidden
+		lineageTag: db77b923-df00-4dfa-93e2-22b8e69d2f3b
+		summarizeBy: none
+		sourceColumn: WeekEndingKey
+
+	column EntityID
+		dataType: string
+		isHidden
+		lineageTag: 07bfc096-ca60-4e28-b1b9-ab7c6aca8c4a
+		summarizeBy: none
+		sourceColumn: EntityID
+
+	column WeldsTested
+		dataType: int64
+		formatString: #,0
+		lineageTag: 03b86766-92a3-4328-bffb-20e6dd0c8b94
+		summarizeBy: sum
+		sourceColumn: WeldsTested
+
+	column WeldsRejected
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6111b4b5-61e0-4c2f-a98a-372e9ffd6a18
+		summarizeBy: sum
+		sourceColumn: WeldsRejected
+
+	column DiaInchTested
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 127eeabe-9bde-4398-832f-bce3952a71b2
+		summarizeBy: sum
+		sourceColumn: DiaInchTested
+
+	partition FactWeldInspection-partition = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "FactWeldInspection.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"WeekEnding", type text}, {"WeekEndingKey", type text}, {"EntityID", type text}, {"WeldsTested", Int64.Type}, {"WeldsRejected", Int64.Type}, {"DiaInchTested", type number}}),
+				
+				    #"Parsed Dates" = Table.TransformColumns(#"Changed Type",{{"WeekEnding", each if _ = null or _ = "" then null else Date.FromText ( _, [Format="yyyy-MM-dd", Culture="en-US"] ), type nullable date}})
+				in
+				    #"Parsed Dates"
+
+	annotation PBI_ResultType = Table
+

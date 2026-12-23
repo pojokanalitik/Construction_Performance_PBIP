@@ -1,0 +1,28 @@
+table DimDiscipline
+	lineageTag: 6b77730f-65bd-4acb-b57a-6a1dfaf8cda9
+
+	column DisciplineID
+		dataType: string
+		isHidden
+		lineageTag: ed52a241-35b0-4a54-b6a8-0bdf0023b682
+		summarizeBy: none
+		sourceColumn: DisciplineID
+
+	column DisciplineName
+		dataType: string
+		lineageTag: 601e5b45-7851-4608-8d65-0372e90794df
+		summarizeBy: none
+		sourceColumn: DisciplineName
+
+	partition DimDiscipline-partition = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "DimDiscipline.csv"),[Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"DisciplineID", type text}, {"DisciplineName", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

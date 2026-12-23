@@ -1,0 +1,112 @@
+table FactSubmission
+	lineageTag: 67ba7848-22c9-4b83-a417-a0fe04e4a7fa
+
+	column SubmissionID
+		dataType: string
+		isHidden
+		lineageTag: 59ca6ef0-7f18-46d3-a272-0c5422dc73ab
+		summarizeBy: none
+		sourceColumn: SubmissionID
+
+	column PeriodWeekEnding
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 0a62f486-d945-4bf3-a549-8256d64be5f0
+		summarizeBy: none
+		sourceColumn: PeriodWeekEnding
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PeriodWeekEndingKey
+		dataType: string
+		isHidden
+		lineageTag: faf8dfcd-f333-45b6-906b-6a04b6125e0c
+		summarizeBy: none
+		sourceColumn: PeriodWeekEndingKey
+
+	column EntityID
+		dataType: string
+		isHidden
+		lineageTag: 1ce262d6-2b4c-4859-9265-42ee46dc1a26
+		summarizeBy: none
+		sourceColumn: EntityID
+
+	column DueDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: ecfcc396-4671-420d-b8aa-8105735dc327
+		summarizeBy: none
+		sourceColumn: DueDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ReceivedDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 61eeac37-69fa-4866-94b5-9c0536cdf8a1
+		summarizeBy: none
+		sourceColumn: ReceivedDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SubmissionStatus
+		dataType: string
+		lineageTag: ac11d871-7e6e-4dbe-851d-1a33a0301309
+		summarizeBy: none
+		sourceColumn: SubmissionStatus
+
+	column DaysLate
+		dataType: double
+		formatString: #,0
+		lineageTag: d786e466-d6d0-46d0-b75d-e6f250bc3228
+		summarizeBy: sum
+		sourceColumn: DaysLate
+
+	column RowsSubmitted
+		dataType: int64
+		formatString: #,0
+		lineageTag: 520235bc-73d5-4e1c-9ff1-57b9fb66be9e
+		summarizeBy: sum
+		sourceColumn: RowsSubmitted
+
+	column RowsAccepted
+		dataType: int64
+		formatString: #,0
+		lineageTag: 47331d97-080f-43bb-9427-79f5131e2d48
+		summarizeBy: sum
+		sourceColumn: RowsAccepted
+
+	column MandatoryFieldsExpected
+		dataType: int64
+		formatString: #,0
+		lineageTag: ada219c6-0a9e-4bc1-9b88-b1e5df71b994
+		summarizeBy: sum
+		sourceColumn: MandatoryFieldsExpected
+
+	column MandatoryFieldsPopulated
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5aadd0d2-9211-48d8-87f4-39f3b568d623
+		summarizeBy: sum
+		sourceColumn: MandatoryFieldsPopulated
+
+	column TemplateVersion
+		dataType: string
+		lineageTag: 9064dbd9-caa0-4141-a637-a18a4f1c9ce2
+		summarizeBy: none
+		sourceColumn: TemplateVersion
+
+	partition FactSubmission-partition = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "FactSubmission.csv"),[Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"SubmissionID", type text}, {"PeriodWeekEnding", type text}, {"PeriodWeekEndingKey", type text}, {"EntityID", type text}, {"DueDate", type text}, {"ReceivedDate", type text}, {"SubmissionStatus", type text}, {"DaysLate", type number}, {"RowsSubmitted", Int64.Type}, {"RowsAccepted", Int64.Type}, {"MandatoryFieldsExpected", Int64.Type}, {"MandatoryFieldsPopulated", Int64.Type}, {"TemplateVersion", type text}}),
+				
+				    #"Parsed Dates" = Table.TransformColumns(#"Changed Type",{{"PeriodWeekEnding", each if _ = null or _ = "" then null else Date.FromText ( _, [Format="yyyy-MM-dd", Culture="en-US"] ), type nullable date}, {"DueDate", each if _ = null or _ = "" then null else Date.FromText ( _, [Format="yyyy-MM-dd", Culture="en-US"] ), type nullable date}, {"ReceivedDate", each if _ = null or _ = "" then null else Date.FromText ( _, [Format="yyyy-MM-dd", Culture="en-US"] ), type nullable date}})
+				in
+				    #"Parsed Dates"
+
+	annotation PBI_ResultType = Table
+

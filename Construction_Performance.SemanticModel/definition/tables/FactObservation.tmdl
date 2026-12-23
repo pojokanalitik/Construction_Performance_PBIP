@@ -1,0 +1,81 @@
+table FactObservation
+	lineageTag: 5e320f4a-02e5-4777-a57b-ae11417e16c9
+
+	column ObservationID
+		dataType: string
+		isHidden
+		lineageTag: 6a8f1dd4-e13a-4996-81d8-12cdfe4a5ce0
+		summarizeBy: none
+		sourceColumn: ObservationID
+
+	column RaisedDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: ef2b1ae5-6370-403f-9484-b3dbba6bc77c
+		summarizeBy: none
+		sourceColumn: RaisedDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RaisedDateKey
+		dataType: string
+		isHidden
+		lineageTag: 752f7bd9-94b9-43ed-b1b4-3d07bc2b75cd
+		summarizeBy: none
+		sourceColumn: RaisedDateKey
+
+	column ClosedDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8a8f7aef-d69f-4b16-b66e-690070c61508
+		summarizeBy: none
+		sourceColumn: ClosedDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EntityID
+		dataType: string
+		isHidden
+		lineageTag: 83b852d7-c00d-463d-84c9-55f11572c073
+		summarizeBy: none
+		sourceColumn: EntityID
+
+	column CauseID
+		dataType: string
+		isHidden
+		lineageTag: 16759ecb-99ed-44d1-8f6b-8f6007a04e64
+		summarizeBy: none
+		sourceColumn: CauseID
+
+	column ObservationType
+		dataType: string
+		lineageTag: f517e382-3aef-4e2e-85b4-d7567b1ffc6a
+		summarizeBy: none
+		sourceColumn: ObservationType
+
+	column Severity
+		dataType: string
+		lineageTag: c7aa8cf3-7f4b-4052-9ce6-06fdb2c60fdd
+		summarizeBy: none
+		sourceColumn: Severity
+
+	column ObservationStatus
+		dataType: string
+		lineageTag: 7c7dfaf5-eba3-4bf6-a8fe-622a9d5015e5
+		summarizeBy: none
+		sourceColumn: ObservationStatus
+
+	partition FactObservation-partition = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "FactObservation.csv"),[Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ObservationID", type text}, {"RaisedDate", type text}, {"RaisedDateKey", type text}, {"ClosedDate", type text}, {"EntityID", type text}, {"CauseID", type text}, {"ObservationType", type text}, {"Severity", type text}, {"ObservationStatus", type text}}),
+				
+				    #"Parsed Dates" = Table.TransformColumns(#"Changed Type",{{"RaisedDate", each if _ = null or _ = "" then null else Date.FromText ( _, [Format="yyyy-MM-dd", Culture="en-US"] ), type nullable date}, {"ClosedDate", each if _ = null or _ = "" then null else Date.FromText ( _, [Format="yyyy-MM-dd", Culture="en-US"] ), type nullable date}})
+				in
+				    #"Parsed Dates"
+
+	annotation PBI_ResultType = Table
+

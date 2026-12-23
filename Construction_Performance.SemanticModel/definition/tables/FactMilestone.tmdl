@@ -1,0 +1,90 @@
+table FactMilestone
+	lineageTag: bb9fab2b-a82c-42cd-94ba-1e74fb019df4
+
+	column MilestoneID
+		dataType: string
+		lineageTag: fa285a0d-b869-435c-ade2-6c2e2ce933e1
+		summarizeBy: none
+		sourceColumn: MilestoneID
+
+	column MilestoneName
+		dataType: string
+		lineageTag: 7ab36602-3a78-4ebb-a05b-c308119b4fe5
+		summarizeBy: none
+		sourceColumn: MilestoneName
+
+	column ModuleID
+		dataType: string
+		isHidden
+		lineageTag: 9da9b14d-da36-40d6-a74c-46118f32a1f2
+		summarizeBy: none
+		sourceColumn: ModuleID
+
+	column EntityID
+		dataType: string
+		isHidden
+		lineageTag: 365fdcd6-47bc-4548-92fa-d8029d42f670
+		summarizeBy: none
+		sourceColumn: EntityID
+
+	column BaselineDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: bfbd7d14-3437-45ab-aa3a-0683ead81dcd
+		summarizeBy: none
+		sourceColumn: BaselineDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column BaselineDateKey
+		dataType: string
+		isHidden
+		lineageTag: 69534048-44e9-44a5-91b4-1900043e3ef5
+		summarizeBy: none
+		sourceColumn: BaselineDateKey
+
+	column ForecastDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 0beddb07-0f7a-4443-bfc2-a9087219c1da
+		summarizeBy: none
+		sourceColumn: ForecastDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ActualDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 87efda6b-5e68-47ca-882e-a7602d1ef7bf
+		summarizeBy: none
+		sourceColumn: ActualDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MilestoneStatus
+		dataType: string
+		lineageTag: 1799e728-21af-414a-b91a-cb8d9279b1e9
+		summarizeBy: none
+		sourceColumn: MilestoneStatus
+
+	column VarianceDays
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7349dbc4-e414-48aa-a36e-ba1f5cb58b8e
+		summarizeBy: sum
+		sourceColumn: VarianceDays
+
+	partition FactMilestone-partition = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "FactMilestone.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"MilestoneID", type text}, {"MilestoneName", type text}, {"ModuleID", type text}, {"EntityID", type text}, {"BaselineDate", type text}, {"BaselineDateKey", type text}, {"ForecastDate", type text}, {"ActualDate", type text}, {"MilestoneStatus", type text}, {"VarianceDays", Int64.Type}}),
+				
+				    #"Parsed Dates" = Table.TransformColumns(#"Changed Type",{{"BaselineDate", each if _ = null or _ = "" then null else Date.FromText ( _, [Format="yyyy-MM-dd", Culture="en-US"] ), type nullable date}, {"ForecastDate", each if _ = null or _ = "" then null else Date.FromText ( _, [Format="yyyy-MM-dd", Culture="en-US"] ), type nullable date}, {"ActualDate", each if _ = null or _ = "" then null else Date.FromText ( _, [Format="yyyy-MM-dd", Culture="en-US"] ), type nullable date}})
+				in
+				    #"Parsed Dates"
+
+	annotation PBI_ResultType = Table
+

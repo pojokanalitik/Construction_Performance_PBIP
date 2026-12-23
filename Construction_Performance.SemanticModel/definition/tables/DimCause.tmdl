@@ -1,0 +1,40 @@
+table DimCause
+	lineageTag: dd44fd36-4511-4889-801e-dc8e367e5d6d
+
+	column CauseID
+		dataType: string
+		isHidden
+		lineageTag: 82450164-728a-4fcf-b03a-07b28f2df760
+		summarizeBy: none
+		sourceColumn: CauseID
+
+	column CauseName
+		dataType: string
+		lineageTag: c4ff64de-bb5d-4b48-bc3b-66fa30d0b194
+		summarizeBy: none
+		sourceColumn: CauseName
+
+	column CauseGroup
+		dataType: string
+		lineageTag: 623d8eb7-a4ca-43b2-ab52-b08d21870f0b
+		summarizeBy: none
+		sourceColumn: CauseGroup
+
+	column ResponsibleParty
+		dataType: string
+		lineageTag: fd741069-6bb6-43de-a515-1c401dd377bf
+		summarizeBy: none
+		sourceColumn: ResponsibleParty
+
+	partition DimCause-partition = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolderPath & "DimCause.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CauseID", type text}, {"CauseName", type text}, {"CauseGroup", type text}, {"ResponsibleParty", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

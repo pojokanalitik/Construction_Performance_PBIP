@@ -1,0 +1,9 @@
+RuleID,RuleName,RuleCategory,RuleAction
+R01,WBS code not in register,Referential,Reject
+R02,Cumulative quantity decreased,Consistency,Reject
+R03,Progress greater than 100%,Range,Reject
+R04,Date outside reporting period,Range,Reject
+R05,Unit of measure mismatch,Conformity,Reject
+R06,Missing discipline code,Completeness,Reject
+R07,Duplicate row key,Uniqueness,Reject
+R08,Negative quantity,Range,Reject

@@ -1,0 +1,11 @@
+CommodityID,CommodityName,UnitOfMeasure,DisciplineID,BudgetMhrsPerUnit,DefaultEntityID
+C01,Structural Steel Erected,tonne,D1,34.0,E01
+C02,Pipe Welding,dia-inch,D2,2.6,E08
+C03,Pipe Spools Installed,spool,D2,11.5,E08
+C04,Cable Pulled,metre,D3,0.22,E06
+C05,Cable Terminations,termination,D3,1.9,E06
+C06,Instrument Loops Tested,loop,D3,7.5,E06
+C07,Equipment Set & Aligned,item,D4,96.0,E09
+C08,Surface Prepared & Painted,m2,D5,0.55,E07
+C09,Insulation Installed,m2,D5,0.7,E07
+C10,HVAC Ductwork Installed,metre,D6,1.4,E10

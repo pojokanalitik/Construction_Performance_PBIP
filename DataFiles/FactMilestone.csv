@@ -1,0 +1,16 @@
+MilestoneID,MilestoneName,ModuleID,EntityID,BaselineDate,BaselineDateKey,ForecastDate,ActualDate,MilestoneStatus,VarianceDays
+MS01,"Structural close-out, Module 1",M1,E01,2026-03-15,20260315,2026-03-13,2026-03-13,Complete,-2
+MS02,"Piping mech. completion, Module 1",M1,E08,2026-06-07,20260607,2026-06-16,2026-06-16,Complete,9
+MS03,"Structural close-out, Module 2",M2,E02,2026-04-12,20260412,2026-04-15,2026-04-15,Complete,3
+MS04,"Piping mech. completion, Module 2",M2,E08,2026-07-19,20260719,2026-07-29,2026-07-29,Complete,10
+MS05,"Structural close-out, Module 3",M3,E04,2026-05-10,20260510,2026-05-26,2026-05-26,Complete,16
+MS06,"Piping mech. completion, Module 3",M3,E08,2026-08-30,20260830,2026-09-09,2026-09-09,Complete,10
+MS07,"E&I cable pulling complete, Module 1",M1,E06,2026-08-16,20260816,2026-09-02,2026-09-02,Complete,17
+MS08,"E&I cable pulling complete, Module 3",M3,E06,2026-10-11,20261011,2026-10-23,,Forecast,12
+MS09,"Coating complete, Module 1",M1,E07,2026-09-13,20260913,2026-09-18,2026-09-18,Complete,5
+MS10,"Coating complete, Module 3",M3,E07,2026-11-08,20261108,2026-11-11,,Forecast,3
+MS11,"Load-out readiness, Module 1",M1,E01,2026-11-22,20261122,2026-11-16,,Forecast,-6
+MS12,"Load-out readiness, Module 3",M3,E04,2027-01-03,20270103,2027-01-18,,Forecast,15
+MS13,"HVAC complete, Module 2",M2,E10,2026-09-27,20260927,2026-09-29,2026-09-29,Complete,2
+MS14,"Equipment set complete, Module 4",M4,E09,2026-06-21,20260621,2026-06-17,2026-06-17,Complete,-4
+MS15,Offshore hook-up start,M5,E05,2027-01-17,20270117,2027-01-27,,Forecast,10

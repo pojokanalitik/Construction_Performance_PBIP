@@ -1,0 +1,31 @@
+WBSID,ModuleID,ModuleName,AreaName,WBSPath,OwnerEntityID
+M1-A01,M1,Module 1 - Process,Deck A,Module 1 - Process / Deck A,E01
+M1-A02,M1,Module 1 - Process,Deck B,Module 1 - Process / Deck B,E01
+M1-A03,M1,Module 1 - Process,Deck C,Module 1 - Process / Deck C,E01
+M1-A04,M1,Module 1 - Process,Skid Area,Module 1 - Process / Skid Area,E01
+M1-A05,M1,Module 1 - Process,Pipe Rack,Module 1 - Process / Pipe Rack,E01
+M1-A06,M1,Module 1 - Process,Interconnect,Module 1 - Process / Interconnect,E01
+M2-A01,M2,Module 2 - Utilities,Deck A,Module 2 - Utilities / Deck A,E02
+M2-A02,M2,Module 2 - Utilities,Deck B,Module 2 - Utilities / Deck B,E02
+M2-A03,M2,Module 2 - Utilities,Deck C,Module 2 - Utilities / Deck C,E02
+M2-A04,M2,Module 2 - Utilities,Skid Area,Module 2 - Utilities / Skid Area,E02
+M2-A05,M2,Module 2 - Utilities,Pipe Rack,Module 2 - Utilities / Pipe Rack,E02
+M2-A06,M2,Module 2 - Utilities,Interconnect,Module 2 - Utilities / Interconnect,E02
+M3-A01,M3,Module 3 - Living Quarters,Deck A,Module 3 - Living Quarters / Deck A,E04
+M3-A02,M3,Module 3 - Living Quarters,Deck B,Module 3 - Living Quarters / Deck B,E04
+M3-A03,M3,Module 3 - Living Quarters,Deck C,Module 3 - Living Quarters / Deck C,E04
+M3-A04,M3,Module 3 - Living Quarters,Skid Area,Module 3 - Living Quarters / Skid Area,E04
+M3-A05,M3,Module 3 - Living Quarters,Pipe Rack,Module 3 - Living Quarters / Pipe Rack,E04
+M3-A06,M3,Module 3 - Living Quarters,Interconnect,Module 3 - Living Quarters / Interconnect,E04
+M4-A01,M4,Module 4 - Flare & Vent,Deck A,Module 4 - Flare & Vent / Deck A,E03
+M4-A02,M4,Module 4 - Flare & Vent,Deck B,Module 4 - Flare & Vent / Deck B,E03
+M4-A03,M4,Module 4 - Flare & Vent,Deck C,Module 4 - Flare & Vent / Deck C,E03
+M4-A04,M4,Module 4 - Flare & Vent,Skid Area,Module 4 - Flare & Vent / Skid Area,E03
+M4-A05,M4,Module 4 - Flare & Vent,Pipe Rack,Module 4 - Flare & Vent / Pipe Rack,E03
+M4-A06,M4,Module 4 - Flare & Vent,Interconnect,Module 4 - Flare & Vent / Interconnect,E03
+M5-A01,M5,Offshore Hook-up,Deck A,Offshore Hook-up / Deck A,E05
+M5-A02,M5,Offshore Hook-up,Deck B,Offshore Hook-up / Deck B,E05
+M5-A03,M5,Offshore Hook-up,Deck C,Offshore Hook-up / Deck C,E05
+M5-A04,M5,Offshore Hook-up,Skid Area,Offshore Hook-up / Skid Area,E05
+M5-A05,M5,Offshore Hook-up,Pipe Rack,Offshore Hook-up / Pipe Rack,E05
+M5-A06,M5,Offshore Hook-up,Interconnect,Offshore Hook-up / Interconnect,E05

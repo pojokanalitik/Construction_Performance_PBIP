@@ -1,0 +1,11 @@
+EntityID,EntityName,EntityType,Location
+E01,Batam Yard,Fabrication Yard,"Batam, ID"
+E02,Johor Yard,Fabrication Yard,"Johor, MY"
+E03,Ulsan Heavy,Fabrication Yard,"Ulsan, KR"
+E04,Jurong Fab Co,Fabrication Yard,"Jurong, SG"
+E05,Offshore Hook-up,Offshore Site,North Field
+E06,Nexus E&I,Subcontractor,"Johor, MY"
+E07,Delta Coatings,Subcontractor,"Batam, ID"
+E08,Apex Piping,Subcontractor,"Batam, ID"
+E09,Vertex Mechanical,Subcontractor,"Ulsan, KR"
+E10,Summit HVAC,Subcontractor,"Johor, MY"

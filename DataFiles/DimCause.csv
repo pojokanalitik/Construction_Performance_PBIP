@@ -1,0 +1,22 @@
+CauseID,CauseName,CauseGroup,ResponsibleParty
+SL01,Material Late,Slippage,Supply Chain
+SL02,Engineering Hold / IFC Not Issued,Slippage,Engineering
+SL03,Manpower Shortfall,Slippage,Contractor
+SL04,Rework / NCR,Slippage,Contractor
+SL05,Weather Downtime,Slippage,External
+SL06,Access / Interface Clash,Slippage,Construction
+SL07,Permit or Client Hold,Slippage,Client
+NC01,Dimensional Out of Tolerance,NCR,Contractor
+NC02,Weld Defect,NCR,Contractor
+NC03,Wrong Material Grade,NCR,Supply Chain
+NC04,Documentation Missing,NCR,Contractor
+NC05,Coating Thickness Failure,NCR,Contractor
+NC06,Design Error,NCR,Engineering
+OB01,Work at Height,Observation,HSE
+OB02,Housekeeping,Observation,HSE
+OB03,Lifting & Rigging,Observation,HSE
+OB04,Hot Work,Observation,HSE
+OB05,PPE Compliance,Observation,HSE
+OB06,Confined Space,Observation,HSE
+OB07,Electrical Isolation,Observation,HSE
+OB08,Dropped Object Potential,Observation,HSE

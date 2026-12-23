@@ -1,0 +1,176 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "5300cd0261bd9d85e9d6",
+  "position": {
+    "x": 40.349909370320745,
+    "y": 130.73370635983923,
+    "z": 5000,
+    "height": 234.02947434786034,
+    "width": 472.90093782015919,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "FactProgress is a weekly snapshot. Each row is the cumulative quantity for one WBS and one commodity at one week ending. That is how site templates arrive.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1a1f26"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "So every \"to date\" measure filters to the latest week in context:",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1a1f26"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Earned Manhours =",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1a1f26"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "VAR wk = MAX ( FactProgress[WeekEndingKey] )",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1a1f26"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "RETURN SUMX (",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1a1f26"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "  FILTER ( FactProgress, FactProgress[WeekEndingKey] = wk ),",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1a1f26"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "  FactProgress[QtyCompleteCum] * RELATED ( DimCommodity[BudgetMhrsPerUnit] ) )",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1a1f26"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Try: remove the FILTER and watch progress exceed 100% — it sums every week.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1a1f26"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

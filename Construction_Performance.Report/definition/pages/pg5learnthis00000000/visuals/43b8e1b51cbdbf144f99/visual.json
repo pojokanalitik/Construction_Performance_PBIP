@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "43b8e1b51cbdbf144f99",
+  "position": {
+    "x": 1086.2195602490344,
+    "y": 130.73370635983923,
+    "z": 11000,
+    "height": 209.81952872566788,
+    "width": 474.514934194972,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Weekly throughput is never stored. It is derived:",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1a1f26"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Qty This Week = [Qty Complete] - [Qty Prior Week]",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1a1f26"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Qty Prior Week = CALCULATE ( [Qty Complete],",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1a1f26"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "  DATEADD ( DimDate[FullDate], -7, DAY ) )",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1a1f26"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "This is why DimDate must be contiguous and marked as a date table. If you stored the weekly delta instead, a supplier restating last week's figure would silently corrupt every period from then on — which is exactly what validation rule R02 catches.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1a1f26"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

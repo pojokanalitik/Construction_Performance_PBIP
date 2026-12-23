@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "626af8c19cc1a4e7f8e1",
+  "position": {
+    "x": 563.34990937025748,
+    "y": 451.71962748143437,
+    "z": 17000,
+    "height": 198,
+    "width": 473,
+    "tabOrder": 17000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "The sample data is seeded with a deliberate pattern. Module 3 (Living Quarters) is behind on schedule. Its owning yard, Jurong Fab Co, has stopped submitting weekly templates in the last few weeks. Nexus E&I and Delta Coatings are also weak submitters.\n\nSo Jurong looks bad on page 1 — but its figures are stale, which page 4 shows. You cannot tell whether it is worse or better than it appears, and that is the finding.\n\nTry: filter to Jurong and read pages 1 and 4 together.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1A1F26",
+                      "fontWeight": "normal"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

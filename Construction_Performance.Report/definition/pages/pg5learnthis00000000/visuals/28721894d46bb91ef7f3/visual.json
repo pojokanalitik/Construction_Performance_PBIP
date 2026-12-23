@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "28721894d46bb91ef7f3",
+  "position": {
+    "x": 1086.3499093702578,
+    "y": 451.71962748143437,
+    "z": 20000,
+    "height": 198,
+    "width": 474,
+    "tabOrder": 20000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "The model is deliberately left with room to extend:\n\n- RLS on DimEntity so each contractor sees only its own scope\n- A forecast measure extrapolating the last 8 weeks of earned manhours\n- Rules of credit: split one commodity into weighted sub-steps\n- PPC (Percent Plan Complete) from a commitments table\n- A field parameter to switch the scorecard between SPI, CPI and On Time Rate\n- What-if parameter for the required recovery rate",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1A1F26",
+                      "fontWeight": "normal"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

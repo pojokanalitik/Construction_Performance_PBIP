@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "pg1overview000000000",
+    "pg2schedule000000000",
+    "pg3qualityhse0000000",
+    "pg4governance0000000",
+    "pg5learnthis00000000"
+  ],
+  "activePageName": "pg1overview000000000"
+}

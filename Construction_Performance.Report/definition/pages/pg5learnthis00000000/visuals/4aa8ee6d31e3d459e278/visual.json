@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "4aa8ee6d31e3d459e278",
+  "position": {
+    "x": 563,
+    "y": 130,
+    "z": 8000,
+    "height": 198,
+    "width": 473,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "A tonne of steel and a dia-inch of weld are not the same work. Rolling them up unweighted would make a cheap commodity count as much as an expensive one.\n\nDimCommodity[BudgetMhrsPerUnit] converts every quantity into budgeted manhours, which is the common currency. Percent Complete is then earned manhours over budget manhours.\n\nTry: build a measure that averages raw percent per commodity and compare. On this data it flatters the project, because the small commodities finish first.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1A1F26",
+                      "fontWeight": "normal"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

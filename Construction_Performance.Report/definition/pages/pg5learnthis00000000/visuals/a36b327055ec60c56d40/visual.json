@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "a36b327055ec60c56d40",
+  "position": {
+    "x": 40.349909370257706,
+    "y": 451.71962748143437,
+    "z": 14000,
+    "height": 198,
+    "width": 473,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Progress, manhours, milestones, NCRs, weld inspections, observations, incidents, submissions, rejects and slippage causes are ten different events at ten different grains.\n\nFlattening them into one table would force a choice between double-counting and losing detail. Instead they share conformed dimensions — DimDate, DimEntity, DimWBS, DimDiscipline, DimCommodity, DimCause — so one slicer filters all of them at once.\n\nTry: put EntityName on a slicer and watch every page respond.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1A1F26",
+                      "fontWeight": "normal"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
